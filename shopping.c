@@ -11,6 +11,7 @@ int main() {
     struct Product store[MAX_ITEMS];
     int count = 0;
     int choice, i, j, searchId, qty, found;
+    int inputresult,ch;
     float totalBill, discount, tax, finalAmount;
 
     while (1) {
@@ -23,7 +24,8 @@ int main() {
         printf("6. Exit\n");
         printf("Enter your choice: ");
         // Check that the menu choice is a number
-        if (scanf("%d", &choice) != 1) {
+        inputresult=scanf("%d",&choice);
+        if (inputresult != 1) {
             printf("Invalid input. Please enter a number.\n");
             // Clear the invalid input from the input buffer
             while (getchar() != '\n');
@@ -82,11 +84,11 @@ int main() {
                     break;
                 }
 
-                printf("\n%-10s %-20s %-10s\n", "ID", "Name", "Price");
+                printf("\n%s %s %s\n", "ID", "Name", "Price");
                 printf("------------------------------------------\n");
 
                 for (i = 0; i < count; i++) {
-                    printf("%-10d %-20s %.2f\n",
+                    printf("%d %s %.2f\n",
                            store[i].id, store[i].name, store[i].price);
                 }
                 break;
@@ -205,8 +207,8 @@ int main() {
 
                 printf("\n--- FINAL INVOICE ---\n");
                 printf("Subtotal   : %.2f\n", totalBill);
-                printf("Discount   : -%.2f\n", discount);
-                printf("Tax (5%%)   : +%.2f\n", tax);
+                printf("Discount   : %.2f\n", discount);
+                printf("Tax (5%%)   : %.2f\n", tax);
                 printf("Total Due  : %.2f\n", finalAmount);
                 break;
 
