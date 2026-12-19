@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include <stdio.h>//header file
 // #define is used to declare vaciables globally
 #define MAX_ITEMS 50
 // Stores the details for one product
@@ -54,8 +54,8 @@ int main() {
                     break;
                 }
 
-                printf("Enter Product Name (no spaces, up to 29 characters): ");
-                if (scanf("%29s", store[count].name) != 1) {
+                printf("Enter Product Name : ");
+                if (scanf(" %[^\n]", store[count].name) != 1) {
                     printf("Invalid product name.\n");
                     break;
                 }
