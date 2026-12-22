@@ -11,7 +11,13 @@ int main() {
     struct Product store[MAX_ITEMS];
     int count = 0;
     int choice, i, j, searchId, qty, found;
+
+    // Stores the return value of scanf for input validation
     int inputresult,ch;
+
+    // Stores the quantity of each product added to the customer's bill
+    int billQty[MAX_ITEMS] = {0};
+
     float totalBill, discount, tax, finalAmount;
 
     while (1) {
@@ -24,7 +30,10 @@ int main() {
         printf("6. Exit\n");
         printf("Enter your choice: ");
         // Check that the menu choice is a number
+
+        // Stores scanf result to validate the menu input
         inputresult=scanf("%d",&choice);
+
         if (inputresult != 1) {
             printf("Invalid input. Please enter a number.\n");
             // Clear the invalid input from the input buffer
@@ -43,6 +52,14 @@ int main() {
                     while (getchar() != '\n');
                     break;
                 }
+
+                // Prevents zero or negative product IDs
+                if (store[count].id <= 0) 
+                {
+                    printf("Product ID must be positive.\n");
+                    break;
+                }
+
                 // Check whether the product ID already exists
                 found = 0;
                 for (i = 0; i < count; i++) {
@@ -142,7 +159,19 @@ int main() {
                     }
                 }
 
+                // Displays a confirmation message after sorting
                 printf("Products sorted by price (Low to High).\n");
+
+                // Displays the product details in sorted order
+                printf("\n%-10s %-20s %-10s\n",
+                       "ID", "Name", "Price");
+
+                for (i = 0; i < count; i++) {
+                    printf("%-10d %-20s %.2f\n",
+                           store[i].id,
+                           store[i].name,
+                           store[i].price);
+                }
                 break;
 
             case 5:
@@ -152,6 +181,12 @@ int main() {
                 }
 
                 totalBill = 0.0;
+
+                // Resets all product quantities before generating a new bill
+                for (i = 0; i < count; i++) 
+                {
+                    billQty[i] = 0;
+                }
 
                 // Add products to the bill until the user enters 0
                 while (1) {
@@ -185,7 +220,12 @@ int main() {
                                 break;
                             }
 
+                            // Adds the purchased quantity to the corresponding product
+                            billQty[i] += qty;
+
+                            // Calculates and adds the product amount to the total bill
                             totalBill += store[i].price * qty;
+
                             printf("Added %.2f to bill.\n",
                                    store[i].price * qty);
                             found = 1;
@@ -205,11 +245,33 @@ int main() {
                 tax = (totalBill - discount) * 0.05;
                 finalAmount = (totalBill - discount) + tax;
 
-                printf("\n--- FINAL INVOICE ---\n");
+                // Displays the detailed customer invoice
+                printf("\n========== FINAL INVOICE ==========\n");
+
+                // Displays the column headings of the invoice
+                printf("%-20s %-10s %-10s %-10s\n",
+                       "Product", "Price", "Quantity", "Amount");
+
+                // Displays only the products purchased by the customer
+                for (i = 0; i < count; i++) 
+                {
+                    if (billQty[i] > 0) 
+                    {
+                        printf("%-20s %-10.2f %-10d %-10.2f\n",
+                               store[i].name,
+                               store[i].price,
+                               billQty[i],
+                               store[i].price * billQty[i]);
+                    }
+                }
+
+                // Displays the subtotal, discount, tax and final amount
+                printf("-----------------------------------\n");
                 printf("Subtotal   : %.2f\n", totalBill);
                 printf("Discount   : %.2f\n", discount);
                 printf("Tax (5%%)   : %.2f\n", tax);
                 printf("Total Due  : %.2f\n", finalAmount);
+                printf("===================================\n");
                 break;
 
             case 6:
